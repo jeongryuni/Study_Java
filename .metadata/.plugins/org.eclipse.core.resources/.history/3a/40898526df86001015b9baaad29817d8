@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+// 1.
+public class BookMain {
+
+	Scanner sc = new Scanner(System.in);
+	BookDao bdao = new BookDao();
+	
+	public BookMain() { // 3. 북메인 생성자
+		System.out.println("BookMain()");
+		init();
+	}
+	
+	public void init() {
+		while(true) {
+			System.out.println("===========메뉴 선택하기===========");
+			System.out.println("1. 전체 정보 조회");
+			System.out.println("6. 프로그램 종료");
+			System.out.println(">> 메뉴번호 선택");
+			int menu = sc.nextInt();
+			switch(menu) {
+				case 1: 
+					getAllbook();
+					showBook();
+					break;
+				case 6: 
+					System.out.println("프로그램 종료");
+					System.exit(0);		
+					break;
+			default : System.out.println("1~6입력 가능");	
+			
+			}
+		}
+	}
+	
+	
+	public static void main(String[] args) {
+		// 2. 북메인 객체생성
+		new BookMain();
+		
+		
+	}
+
+}

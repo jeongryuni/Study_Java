@@ -1,0 +1,10 @@
+// Database 작업
+public class PersonDao {
+
+	String driver = "oracle.jdbc.driver.OracleDriver";
+	String url = "jdbc:oracle:thin:@localhost:1521:orcl";
+	String id = "sqlid";
+	String pw = "sqlpw";
+	
+	
+}

@@ -1,0 +1,35 @@
+
+public class AlbumsBean {
+	private int num;
+	private String title;
+	private String signer;
+	private int price;
+	public int getNo() {
+		return num;
+	}
+	public int getNum() {
+		return num;
+	}
+	public void setNum(int num) {
+		this.num = num;
+	}
+	public String getTitle() {
+		return title;
+	}
+	public void setTitle(String title) {
+		this.title = title;
+	}
+	public String getSigner() {
+		return signer;
+	}
+	public void setSigner(String signer) {
+		this.signer = signer;
+	}
+	public int getPrice() {
+		return price;
+	}
+	public void setPrice(int price) {
+		this.price = price;
+	}
+	
+}

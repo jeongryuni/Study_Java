@@ -1,0 +1,20 @@
+public class BookMain2{
+	
+	public BookMain2() {
+		init();
+	}
+
+	public void init() {
+		
+	}
+
+
+
+
+
+	public static void main(String[] args) {
+
+	}
+
+
+}

@@ -1,0 +1,149 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+
+public class BookDao {
+	Connection conn = null;
+	PreparedStatement ps = null;
+	ResultSet rs = null;
+
+	String driver = "oracle.jdbc.driver.OracleDriver";
+	String url = "jdbc:oracle:thin:@localhost:1521:orcl";
+	String id = "sqlid" ;
+	String pw = "sqlpw";
+
+	public BookDao() {
+		try {
+			Class.forName(driver);
+			System.out.println("드라이브 성공");
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+			System.out.println("드라이브 실패");
+		}
+	}
+	public void getConnect() {
+		try {		
+			conn = DriverManager.getConnection(url, id , pw);
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+	}
+
+
+
+	// 1. 정보조회
+	public ArrayList<BookBean> getAllbook(){
+		ArrayList<BookBean> lists = new ArrayList<BookBean>();
+		getConnect();
+
+		try {
+			String sql = "select * from book"; 
+			ps = conn.prepareStatement(sql);
+			rs = ps.executeQuery();
+
+			while(rs.next()){
+				int no = rs.getInt("no");
+				String title = rs.getString("title");
+				String author = rs.getString("author");
+				String publisher = rs.getString("publisher");
+				int price = rs.getInt("price");
+				//				Date pub_day = rs.getDate("pub_day");
+				//				String pub_day = rs.getString("pub_day");      
+				//				Date = d = rs.getDate("pub_day");              
+				String pub_day = String.valueOf(rs.getDate("pub_day"));
+
+
+
+				BookBean bb = new BookBean();
+				bb.setNo(no);
+				bb.setTitle(title);
+				bb.setAuthor(author);
+				bb.setPublisher(publisher);
+				bb.setPrice(price);
+				bb.setPub_Day(pub_day);
+
+				lists.add(bb);
+			}
+
+		} catch (SQLException e) {
+
+			e.printStackTrace();
+		}finally{
+
+			try {
+				if(rs != null)
+					rs.close();
+				if(ps != null)
+					ps.close();
+				if(conn != null)
+					conn.close();
+			} catch (SQLException e) {
+
+				e.printStackTrace();
+			}
+
+		}return lists;
+	}// getAllbook()
+
+	
+	// 2. 정보 선택 조회
+	public ArrayList<BookBean> getBookBySearch(String column, String search_word) {
+		getConnect();
+		ArrayList<BookBean> lists = new ArrayList<BookBean>();
+
+		String sql = "select * from book where title = ? or author = ? or   publisher = ?";
+//		String sql = "select * from book where "+column +"like ?";
+		try {
+			ps = conn.prepareStatement(sql);
+//			ps.setString(1, "%" + search_word + "%");
+
+//			ps.setString(1, search_word);
+//			ps.setString(2, search_word);
+//			ps.setString(3, search_word);
+
+			rs = ps.executeQuery();
+
+			while(rs.next()) {
+				String title = rs.getString("title");
+				String author = rs.getString("author");
+				String publisher = rs.getString("publisher");
+
+				BookBean bb = new BookBean();
+
+				bb.setTitle(title);
+				bb.setAuthor(author);
+				bb.setPublisher(publisher);		
+
+				lists.add(bb);
+			}
+
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}finally {
+
+			try {
+				if(rs != null)
+					rs.close();
+				if(ps != null)
+					ps.close();
+				if(conn != null)
+					conn.close();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+		}return lists;
+
+	}
+
+
+}
+
+
+
+

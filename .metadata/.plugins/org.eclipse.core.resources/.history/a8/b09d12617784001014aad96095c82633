@@ -1,0 +1,101 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Animal_ljr{
+	private String species;
+	private int age;
+	
+	public Animal_ljr(String species, int age) {
+		super();
+		this.species = species;
+		this.age = age;
+	}
+
+	public String getSpecies() {
+		return species;
+	}
+
+	public void setSpecies(String species) {
+		this.species = species;
+	}
+
+	public int getAge() {
+		return age;
+	}
+
+	public void setAge(int age) {
+		this.age = age;
+	}
+	
+	
+}// 부모
+
+class Dog_ljr extends Animal_ljr{
+	private int weight;
+	private int height;
+	
+	public Dog_ljr(String species, int age, int weight, int height) {
+		super(species, age);
+		this.weight = weight;
+		this.height = height;
+	}
+
+	public int getWeight() {
+		return weight;
+	}
+
+	public void setWeight(int weight) {
+		this.weight = weight;
+	}
+
+	public int getHeight() {
+		return height;
+	}
+
+	public void setHeight(int height) {
+		this.height = height;
+	}
+	
+	
+}// 자식
+
+public class Ex05_dog {
+
+	public static void main(String[] args) {
+		
+		Scanner sc = new Scanner(System.in);
+		ArrayList<Animal_ljr> list = new ArrayList<Animal_ljr>();
+		
+		String species, retry;
+		int age, weight, height;
+		
+		do {
+			System.out.print("종 입력 : ");
+			species = sc.next();		
+			System.out.print("나이 입력 : ");
+			age = sc.nextInt();
+			System.out.print("체중 입력 : ");
+			weight = sc.nextInt();
+			System.out.print("키 입력 : ");
+			height = sc.nextInt();
+			
+			Dog_ljr al = new Dog_ljr(species, age, weight, height);
+			list.add(al);
+			System.out.println("계속?");
+			retry = sc.next();
+			if(retry.equals("n")) {
+				break;
+			}
+		}while(true); // 입력
+		
+		
+		// --- ArrayList 저장 결과 ---
+		for(int i=0; i<list.size(); i++) {
+			Animal_ljr al1 = list.get(i);
+			System.out.println(al1);
+					
+		}
+		
+	}// main
+
+}

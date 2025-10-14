@@ -1,0 +1,37 @@
+drop table bread;
+
+CREATE TABLE bread (
+    num NUMBER PRIMARY KEY,          -- 빵 번호 (PK)
+    name VARCHAR2(100) NOT NULL,    -- 빵 이름
+    calorie NUMBER,                 -- 칼로리
+    company VARCHAR2(50),           -- 회사명
+    price NUMBER,                   -- 가격
+    allergy_info VARCHAR2(200)      -- 알레르기 유발 성분
+);
+
+
+CREATE SEQUENCE bread_seq
+    START WITH 1
+    INCREMENT BY 1
+    NOCACHE;
+
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '소보루빵', 350, '파리바게뜨', 2000, '밀, 우유, 달걀');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '단팥빵', 280, '뚜레쥬르', 1800, '밀, 대두');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '크림빵', 400, '파리바게뜨', 2500, '밀, 우유');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '바게뜨', 300, '뚜레쥬르', 2200, '밀');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '치즈빵', 450, '파리바게뜨', 2800, '밀, 우유');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '소금빵', 330, '뚜레쥬르', 2100, '밀, 우유');
+
+commit;

@@ -1,0 +1,13 @@
+
+public class Ex08_delete {
+
+	public static void main(String[] args) {
+		String drive = "oracle.jdbc.driver.OracleDriver";
+		String url = "jdbc:oracle:thin:@localhost:orcl";
+		String id = "sqlid";
+		String pw = "sqlpw";
+		
+		
+	}
+
+}

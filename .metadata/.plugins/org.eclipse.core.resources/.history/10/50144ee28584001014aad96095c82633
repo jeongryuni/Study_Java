@@ -1,0 +1,69 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+public class Update {
+
+	public static void main(String[] args) {
+		String driver = "oracle.jdbc.driver.OracleDriver";
+		String url = "jdbc:oracle:thin:@localhost:1521:orcl";
+		String id = "sqlid";
+		String pw = "sqlpw";
+		
+		int cnt = -1;
+		Connection conn = null;
+		PreparedStatement  ps = null;
+		try {
+			// 드라이버
+			Class.forName(driver);
+			// 계정접속
+			conn = DriverManager.getConnection(url, id, pw);
+			// sql 작성 분석
+			int num = 20;
+			String name = "현아";
+			String addr = "광주";
+			int conNum = 2; // 조건 : 2번을 바꿈
+			
+//			String sql = "update test set num=10, name='서현', addr='목포' where num=1";
+			String sql = "update test set num=?, name=?, addr=? where num= conNum";
+			ps = conn.prepareStatement(sql);
+			
+			ps.setInt(1, num);
+			ps.setString(2, name);
+			ps.setString(3, addr);
+			ps.setInt(4, conNum);
+			
+			// sql문 실행
+			cnt = ps.executeUpdate();
+			System.out.println("cnt :" + cnt);
+			// 수정성공 : 1
+			// 조건 X : 0
+			
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}finally {
+			if(ps != null);{
+				try {
+					ps.close();
+				} catch (SQLException e) {
+					
+					e.printStackTrace();
+				}
+			}
+			if(conn != null) {
+				try {
+					conn.close();
+				} catch (SQLException e) {
+					e.printStackTrace();
+				}
+			}
+		}
+		
+
+
+	}
+
+}

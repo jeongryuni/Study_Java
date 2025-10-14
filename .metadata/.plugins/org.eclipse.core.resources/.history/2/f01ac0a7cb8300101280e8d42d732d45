@@ -1,0 +1,83 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Person_ljr{
+	private String name;
+	private int age;
+	@Override
+	public String toString() {
+		return  name + "," + age;
+	}
+	
+	
+}
+
+
+
+class Student_ljr extends Person_ljr{
+	super(name, age);
+	private int java;
+	private int jsp;
+	
+	
+	public Student_ljr(int java, int jsp) {
+		super();
+		this.java = java;
+		this.jsp = jsp;
+	}
+
+
+	@Override
+	public String toString() {
+		return java + ", " + jsp ;
+	}
+}
+
+
+
+public class Test_이정륜 {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		ArrayList<Person_ljr> list = new ArrayList<Person_ljr>();
+		
+		String name;
+		int age, java, jsp;
+		
+		do {
+			System.out.println("이름 입력");
+			
+			
+		}while(true);
+		
+
+	}
+
+}
+
+
+// youn1223@daum.net
+// 2:15제출
+
+// 아래 스튜던트 객체
+// 이름입력 : 스캐너
+// 나이입력 : 10
+// 자바입력 : 70
+// jsp입력 : 90
+
+// 계속 ?y
+//아래 스튜던트 객체
+//이름입력 : 스캐너
+//나이입력 : 10
+//자바입력 : 70
+//jsp입력 : 90
+
+// 계속n
+// arrayList 사용결과
+// kim 10,,70, 90, 평균 
+
+// 찾는 이름 : choi
+// 30, 66, 99
+
+//찾는 이름 : jung
+//찾는이름 없음

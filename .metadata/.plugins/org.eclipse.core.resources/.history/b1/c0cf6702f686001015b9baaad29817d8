@@ -1,0 +1,96 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// 1.
+public class BookMain {
+
+	Scanner sc = new Scanner(System.in);
+	BookDao bdao = new BookDao();
+
+	public BookMain() { // 3. 북메인 생성자
+		System.out.println("BookMain()");
+		init();
+	}
+	
+
+	public void init() {
+		while(true) {
+			System.out.println("===========메뉴 선택하기===========");
+			System.out.println("1. 전체 정보 조회");
+			System.out.println("2. 컬럼 선택 조회");
+			System.out.println("6. 프로그램 종료");
+			System.out.println(">> 메뉴번호 선택");
+			int menu = sc.nextInt();
+			switch(menu) {
+			case 1: 
+				ArrayList<BookBean> lists = bdao.getAllbook();
+				showBook(lists);
+			case 2:
+				getBookBySearch();
+				break;
+			case 6: 
+				System.out.println("프로그램 종료");
+				System.exit(0);		
+				break;
+			default : System.out.println("1~6입력 가능");	
+
+			}
+		}
+	}
+	private void getBookBySearch() {
+		System.out.println("제목:1 저자:2 출판사:3 번호입력>>");
+		int search_num = sc.nextInt();
+		String column = null;
+		
+		switch(search_num) {
+		case 1 :
+			System.out.println("조회할 제목 :");
+			column = "title";
+		case 2 :
+			System.out.println("조회할 저자 :");
+			column = "author";
+		case 3 :
+			System.out.println("조회할 출판사");
+			column = "publisher";
+			break;
+		default : 
+			return;
+		
+		}
+		
+		String search_word = sc.next();
+		ArrayList<BookBean>lists = bdao.getBookBySearch(column, search_word);
+		System.out.println(column + search_word);
+	}
+
+
+	// 1. 조회
+	public void showBook(ArrayList<BookBean> list) {
+		System.out.println("번호\t제목\t저자\t출판사\t가격\t출간일");
+		
+		for(int i=0; i<list.size(); i++) {
+			BookBean bb = list.get(i);
+			System.out.println(
+					bb.getNo() +"\t"
+					+bb.getTitle()+"\t"
+					+bb.getAuthor()+ "\t"
+					+bb.getPublisher()+"\t"
+					+bb.getPrice()+"\t"
+					+bb.getPub_Day()				
+					);
+			
+		}
+		
+	}
+
+
+
+
+public static void main(String[] args) {
+	// 2. 북메인 객체생성
+	new BookMain();
+
+
+}
+
+}

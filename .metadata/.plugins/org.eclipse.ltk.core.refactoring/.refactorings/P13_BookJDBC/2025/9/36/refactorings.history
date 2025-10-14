@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;Bookbean&apos; to &apos;BookBean&apos;&#x0D;&#x0A;- Original project: &apos;P13_BookJDBC&apos;&#x0D;&#x0A;- Original element: &apos;Bookbean&apos;&#x0D;&#x0A;- Renamed element: &apos;BookBean&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;Bookbean&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src&lt;{Bookbean.java[Bookbean" matchStrategy="1" name="BookBean" qualified="false" references="true" similarDeclarations="false" stamp="1756696828908" textual="false" version="1.0"/>
+</session>

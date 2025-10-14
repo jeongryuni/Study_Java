@@ -1,0 +1,83 @@
+drop table bread;
+
+CREATE TABLE bread (
+    num NUMBER PRIMARY KEY,          -- 빵 번호 (PK)
+    name VARCHAR2(100) NOT NULL,    -- 빵 이름
+    calorie NUMBER,                 -- 칼로리
+    company VARCHAR2(50),           -- 회사명
+    price NUMBER,                   -- 가격
+    allergy_info VARCHAR2(200)      -- 알레르기 유발 성분
+);
+
+drop SEQUENCE bread_seq;
+CREATE SEQUENCE bread_seq
+    START WITH 1
+    INCREMENT BY 1
+    NOCACHE;
+
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '소보루빵', 350, '파리바게트', 2000, '밀, 우유, 달걀');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '단팥빵', 280, '뚜레쥬르', 1800, '밀, 대두');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '크림빵', 400, '파리바게트', 2500, '밀, 우유');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '바게뜨', 300, '뚜레쥬르', 2200, '밀');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '치즈빵', 450, '파리바게트', 2800, '밀, 우유');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '소금빵', 330, '뚜레쥬르', 2100, '밀, 우유');
+
+-- 던킨도너츠
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '글레이즈드 도넛', 260, '던킨도너츠', 1500, '밀, 우유, 달걀, 대두');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '초코링도넛', 320, '던킨도너츠', 1800, '밀, 우유, 달걀, 대두');
+
+-- 크리스피 크림
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '오리지널 글레이즈드', 240, '크리스피 크림', 1700, '밀, 우유, 달걀, 대두');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '스트로베리 아이싱 도넛', 290, '크리스피 크림', 1900, '밀, 우유, 달걀, 대두');
+
+-- 성심당
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '튀김소보로', 420, '성심당', 2500, '밀, 우유, 달걀');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '부추빵', 360, '성심당', 2800, '밀, 우유, 대두');
+
+-- 이마트 베이커리
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '치아바타', 310, '이마트베이커리', 2500, '밀');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '포카치아', 330, '이마트베이커리', 2700, '밀, 올리브오일');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '식빵', 270, '파리바게트', 2500, '밀, 우유');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '호밀빵', 260, '뚜레쥬르', 3000, '밀');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '크로와상', 370, '파리바게트', 3200, '밀, 우유, 달걀');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '앙버터빵', 420, '뚜레쥬르', 3500, '밀, 우유, 달걀, 대두');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '마늘바게트', 390, '파리바게트', 2800, '밀, 우유, 달걀');
+
+INSERT INTO bread (num, name, calorie, company, price, allergy_info)
+VALUES (bread_seq.NEXTVAL, '밤식빵', 340, '뚜레쥬르', 3200, '밀, 우유, 대두');
+
+commit;

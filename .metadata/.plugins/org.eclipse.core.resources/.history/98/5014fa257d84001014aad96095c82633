@@ -1,0 +1,25 @@
+drop table test;
+
+create table test(
+	num number,
+	name varchar2(10),
+	addr varchar2(10)
+	);
+
+insert into test values(1, '윤아', '서울');
+insert into test values(2, '아이유', '제주');
+insert into test values(3, '웬디', '부산');
+commit;
+
+select * from test;	
+
+[JDBC 프로그래밍 단계]
+1. 드라이버 로드
+2. 계정 접속
+3. SQL문 작성 - 분석   prepareStatemnet
+4. SQL문 실행
+5. 데이터베이스 끊기
+
+
+
+	
